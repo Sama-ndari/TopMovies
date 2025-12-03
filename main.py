@@ -1,5 +1,9 @@
 import requests
+import os
+from dotenv import load_dotenv
 from classes import *
+
+load_dotenv()
 
 with app.app_context():
     db.create_all()
@@ -40,15 +44,14 @@ def add():
     if add_form.validate_on_submit():
         movie_title = add_form.title.data
         url = "https://api.themoviedb.org/3/search/movie?include_adult=true&language=en-US&page=1"
-        TMDB_API_KEY = '025f292f6727517dc28d44a9a666e9d7'
+        TMDB_API_KEY = os.getenv('TMDB_API_KEY')
         params = {
             "api_key": TMDB_API_KEY,
             "query": movie_title,
-            # "include_adult": True
         }
         headers = {
             "accept": "application/json",
-            "Authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIwMjVmMjkyZjY3Mjc1MTdkYzI4ZDQ0YTlhNjY2ZTlkNyIsInN1YiI6IjY1YjhiYWIxNWJlMDBlMDE4MjVhNGJhYyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.HFMO6LLtAIAXOxjQi0umf0XurW3KAVNqJtOaMIj8h24"
+            "Authorization": f"Bearer {os.getenv('TMDB_ACCESS_TOKEN')}"
         }
         data = requests.get(url, params=params, headers=headers).json()["results"]
         return render_template('select.html', movies=data)
@@ -61,10 +64,10 @@ def find():
     movie_id = request.args.get('id')
     if movie_id:
         url = f"https://api.themoviedb.org/3/movie/{movie_id}?language=en-US"
-        TMDB_API_KEY = '025f292f6727517dc28d44a9a666e9d7'
+        TMDB_API_KEY = os.getenv('TMDB_API_KEY')
         headers = {
             "accept": "application/json",
-            "Authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIwMjVmMjkyZjY3Mjc1MTdkYzI4ZDQ0YTlhNjY2ZTlkNyIsInN1YiI6IjY1YjhiYWIxNWJlMDBlMDE4MjVhNGJhYyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.HFMO6LLtAIAXOxjQi0umf0XurW3KAVNqJtOaMIj8h24"
+            "Authorization": f"Bearer {os.getenv('TMDB_ACCESS_TOKEN')}"
         }
 
         params = {

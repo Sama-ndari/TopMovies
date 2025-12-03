@@ -5,11 +5,15 @@ from flask_wtf import FlaskForm
 from wtforms import StringField, SubmitField, validators, FloatField
 from flask_sqlalchemy import SQLAlchemy
 from flask_bootstrap import Bootstrap
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 def create_app():
     app = Flask(__name__)
-    app.config['SECRET_KEY'] = '8BYkEfBA6O6donzWlSihBXox7C0sKR6b'
+    app.config['SECRET_KEY'] = os.getenv('FLASK_SECRET_KEY', '8BYkEfBA6O6donzWlSihBXox7C0sKR6b')
     Bootstrap(app)
     return app
 
